@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>بازی دسته‌های ستاره‌ای ضرب ⭐</title>
+  <!-- فونت بسیار زیبا و خوانای وزیرمتن -->
+  <link href="fonts/vazirmatn.css" rel="stylesheet" type="text/css" />
+  <style>
+    * {
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      box-sizing: border-box;
+    }
+    body {
+      background: linear-gradient(135deg, #fff7ed 0%, #e0f2fe 50%, #f3e8ff 100%);
+      margin: 0;
+      padding: 18px;
+      text-align: center;
+      color: #1e293b;
+      min-height: 100vh;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .app-card {
+      width: 100%;
+      max-width: 740px;
+      background: #ffffff;
+      border-radius: 32px;
+      padding: 28px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+      border: 4px solid #fde047;
+      position: relative;
+      overflow: hidden;
+    }
+    .title {
+      font-size: 28px;
+      font-weight: 900;
+      color: #0284c7;
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      font-size: 17px;
+      color: #475569;
+      margin-bottom: 22px;
+      line-height: 1.7;
+    }
+
+    /* بخش ۱: صفحه ورود نام */
+    .name-input {
+      -webkit-user-select: text;
+      user-select: text;
+      width: 85%;
+      max-width: 350px;
+      font-size: 22px;
+      font-weight: bold;
+      padding: 14px 20px;
+      border-radius: 20px;
+      border: 3px solid #7dd3fc;
+      text-align: center;
+      outline: none;
+      margin-bottom: 18px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .name-input:focus {
+      border-color: #0284c7;
+      box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.15);
+    }
+    .primary-btn {
+      font-size: 20px;
+      font-weight: 800;
+      padding: 14px 30px;
+      border: none;
+      border-radius: 20px;
+      background: #22c55e;
+      color: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #15803d;
+      transition: transform 0.1s ease, background 0.2s ease;
+    }
+    .primary-btn:hover {
+      background: #16a34a;
+    }
+    .primary-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #15803d;
+    }
+    .vip-message {
+      margin-top: 22px;
+      padding: 18px;
+      border-radius: 22px;
+      background: #fef9c3;
+      border: 3px dashed #eab308;
+      color: #854d0e;
+      font-size: 21px;
+      font-weight: 900;
+      line-height: 1.6;
+      display: none;
+      animation: popIn 0.35s ease;
+    }
+
+    /* بخش ۲: انتخاب سقف جدول ضرب (۱ تا ۱۰) */
+    .level-screen {
+      display: none;
+    }
+    .level-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin: 22px auto;
+      max-width: 460px;
+    }
+    @media (max-width: 500px) {
+      .level-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .level-btn {
+      font-size: 25px;
+      font-weight: 900;
+      padding: 16px 10px;
+      border: none;
+      border-radius: 20px;
+      background: #a855f7;
+      color: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #7e22ce;
+      transition: transform 0.1s ease, background 0.2s ease;
+    }
+    .level-btn:hover {
+      background: #9333ea;
+    }
+    .level-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #7e22ce;
+    }
+
+    /* بخش ۲.۵: انتخاب نوع راند (سرعتی ۵ ثانیه‌ای یا معمولی) */
+    .mode-screen {
+      display: none;
+      animation: popIn 0.3s ease;
+    }
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      max-width: 540px;
+      margin: 20px auto;
+    }
+    @media (max-width: 540px) {
+      .mode-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .mode-card {
+      border: none;
+      border-radius: 24px;
+      padding: 22px 18px;
+      cursor: pointer;
+      color: #ffffff;
+      text-align: center;
+      transition: transform 0.12s ease;
+    }
+    .mode-card:active {
+      transform: translateY(4px);
+    }
+    .mode-speed {
+      background: linear-gradient(135deg, #f97316, #ef4444);
+      box-shadow: 0 7px 0 #b91c1c;
+    }
+    .mode-normal {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      box-shadow: 0 7px 0 #1d4ed8;
+    }
+    .mode-emoji {
+      font-size: 38px;
+      margin-bottom: 8px;
+    }
+    .mode-name {
+      font-size: 23px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+    .mode-desc {
+      font-size: 15px;
+      font-weight: 700;
+      opacity: 0.95;
+      line-height: 1.5;
+    }
+
+    /* بخش ۳: صفحه اصلی بازی (۱۰ مرحله) */
+    .game-screen {
+      display: none;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    .badge {
+      padding: 8px 14px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .player-badge {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+    .range-badge {
+      background: #f3e8ff;
+      color: #7e22ce;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+    .range-badge:hover {
+      transform: scale(1.04);
+    }
+    .coin-badge {
+      background: #ffedd5;
+      color: #c2410c;
+      border: 2px solid #fdba74;
+    }
+    .score-badge {
+      background: #fef08a;
+      color: #854d0e;
+      border: 2px solid #fde047;
+    }
+
+    /* نوار تایمر راند سرعتی (۵ ثانیه) */
+    .timer-box {
+      display: none;
+      margin: 0 auto 14px;
+      max-width: 460px;
+      background: #fff7ed;
+      border: 2px solid #fdba74;
+      border-radius: 18px;
+      padding: 10px 14px;
+    }
+    .timer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 900;
+      color: #c2410c;
+      margin-bottom: 6px;
+    }
+    .timer-bar-track {
+      width: 100%;
+      height: 11px;
+      background: #fed7aa;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .timer-bar-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #22c55e, #f59e0b, #ef4444);
+      border-radius: 999px;
+      transition: width 0.1s linear;
+    }
+
+    /* نوار پیشرفت ۱۰ مرحله */
+    .progress-wrapper {
+      margin-bottom: 16px;
+    }
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 800;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 10%;
+      background: linear-gradient(90deg, #38bdf8, #22c55e);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .question-box {
+      font-size: 44px;
+      font-weight: 900;
+      color: #0284c7;
+      margin: 12px 0;
+    }
+
+    /* دکمه راهنمایی با هزینه ۵ سکه */
+    .hint-btn {
+      font-size: 18px;
+      font-weight: 800;
+      padding: 11px 22px;
+      border: none;
+      border-radius: 18px;
+      background: #f59e0b;
+      color: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #b45309;
+      margin-bottom: 10px;
+      transition: transform 0.1s ease, background 0.2s ease;
+    }
+    .hint-btn:hover:not(:disabled) {
+      background: #d97706;
+    }
+    .hint-btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #b45309;
+    }
+    .hint-btn:disabled {
+      background: #cbd5e1;
+      color: #475569;
+      box-shadow: 0 4px 0 #94a3b8;
+      cursor: not-allowed;
+    }
+
+    /* دسته‌های مساوی ستاره */
+    .groups-container {
+      display: none;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin: 16px 0;
+      padding: 14px;
+      background: #f8fafc;
+      border-radius: 22px;
+      border: 2px solid #e2e8f0;
+      animation: popIn 0.25s ease;
+    }
+    .group-box {
+      background: #f0fdf4;
+      border: 3px dashed #22c55e;
+      border-radius: 18px;
+      padding: 10px 14px;
+      min-width: 88px;
+    }
+    .group-label {
+      font-size: 13px;
+      color: #15803d;
+      margin-bottom: 4px;
+      font-weight: 800;
+    }
+    .stars {
+      font-size: 24px;
+      line-height: 1.3;
+    }
+
+    /* گزینه‌های چهارگزینه‌ای */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .option-btn {
+      font-size: 28px;
+      font-weight: 900;
+      padding: 18px;
+      border: none;
+      border-radius: 20px;
+      background: #38bdf8;
+      color: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #0284c7;
+      transition: transform 0.1s ease, background 0.2s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      background: #0ea5e9;
+    }
+    .option-btn:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #0284c7;
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .feedback {
+      margin-top: 18px;
+      font-size: 20px;
+      font-weight: 800;
+      min-height: 34px;
+      line-height: 1.6;
+    }
+    .next-btn {
+      margin-top: 14px;
+      font-size: 21px;
+      font-weight: 800;
+      padding: 13px 30px;
+      border: none;
+      border-radius: 18px;
+      background: #22c55e;
+      color: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #15803d;
+      display: none;
+    }
+
+    /* بخش ۴: کارنامه پایان راند و مرور اشتباهات */
+    .summary-screen {
+      display: none;
+      animation: popIn 0.35s ease;
+    }
+    .grade-circle {
+      width: 132px;
+      height: 132px;
+      margin: 14px auto;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fef08a, #fde047);
+      border: 5px solid #eab308;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 24px rgba(234, 179, 8, 0.25);
+    }
+    .grade-number {
+      font-size: 38px;
+      font-weight: 900;
+      color: #854d0e;
+      line-height: 1.1;
+    }
+    .grade-label {
+      font-size: 14px;
+      font-weight: 800;
+      color: #a16207;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 20px 0;
+    }
+    .stat-card {
+      padding: 14px;
+      border-radius: 20px;
+      font-weight: 800;
+      font-size: 17px;
+    }
+    .stat-correct {
+      background: #f0fdf4;
+      border: 2px solid #86efac;
+      color: #15803d;
+    }
+    .stat-wrong {
+      background: #fffbeb;
+      border: 2px solid #fde68a;
+      color: #b45309;
+    }
+    .stat-score {
+      background: #e0f2fe;
+      border: 2px solid #7dd3fc;
+      color: #0369a1;
+    }
+    .stat-coins {
+      background: #ffedd5;
+      border: 2px solid #fdba74;
+      color: #c2410c;
+    }
+    .summary-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+    .secondary-btn {
+      font-size: 18px;
+      font-weight: 800;
+      padding: 14px 24px;
+      border: none;
+      border-radius: 20px;
+      background: #a855f7;
+      color: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #7e22ce;
+    }
+    .review-btn {
+      font-size: 18px;
+      font-weight: 800;
+      padding: 14px 24px;
+      border: none;
+      border-radius: 20px;
+      background: #0ea5e9;
+      color: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #0369a1;
+    }
+    .secondary-btn:active, .review-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+    }
+
+    /* بخش جدول مرور اشتباهات */
+    .mistakes-box {
+      display: none;
+      margin-top: 22px;
+      text-align: right;
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 24px;
+      padding: 18px;
+      animation: popIn 0.25s ease;
+    }
+    .mistakes-title {
+      font-size: 20px;
+      font-weight: 900;
+      color: #0f172a;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .mistake-card {
+      background: #ffffff;
+      border: 2px solid #fde68a;
+      border-radius: 20px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+    .mistake-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 19px;
+      font-weight: 900;
+      color: #0284c7;
+      margin-bottom: 10px;
+    }
+    .mistake-answer-pill {
+      background: #dcfce7;
+      color: #15803d;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 16px;
+    }
+    .mistake-groups {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 8px;
+    }
+    .mistake-group-item {
+      background: #f0fdf4;
+      border: 2px dashed #22c55e;
+      border-radius: 14px;
+      padding: 8px 12px;
+      text-align: center;
+      min-width: 78px;
+    }
+    .mistake-group-item .g-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #15803d;
+    }
+    .mistake-group-item .g-stars {
+      font-size: 20px;
+      line-height: 1.3;
+    }
+    .no-mistakes-msg {
+      text-align: center;
+      font-size: 18px;
+      font-weight: 800;
+      color: #15803d;
+      padding: 14px;
+      background: #f0fdf4;
+      border-radius: 16px;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-card">
+    <!-- بخش ۱: صفحه خوش‌آمدگویی و دریافت نام -->
+    <div id="welcomeScreen">
+      <div class="title">سلام قهرمان ریاضی! 👋🌟</div>
+      <div class="subtitle">اسمت چیه تا بازی رو با هم شروع کنیم؟</div>
+      <input
+        type="text"
+        id="userNameInput"
+        class="name-input"
+        placeholder="اسمت رو اینجا بنویس..."
+        onkeydown="if(event.key === 'Enter') submitName()"
+      />
+      <br />
+      <button class="primary-btn" onclick="submitName()">ادامه ➡️</button>
+      <div id="vipMessageBox" class="vip-message"></div>
+    </div>
+
+    <!-- بخش ۲: انتخاب سقف جدول ضرب (۱ تا ۱۰) -->
+    <div id="levelScreen" class="level-screen">
+      <div class="title" id="levelTitle">ضرب اعداد رو تا چه عددی یاد گرفتی؟ 🎯</div>
+      <div class="subtitle">
+        یکی از اعداد ۱ تا ۱۰ رو انتخاب کن تا ضرب‌های تا همون عدد برات ساخته بشه!
+      </div>
+      <div class="level-grid" id="levelGrid"></div>
+    </div>
+
+    <!-- بخش ۲.۵: انتخاب راند سرعتی یا معمولی -->
+    <div id="modeScreen" class="mode-screen">
+      <div class="title" id="modeTitle">راند سرعتی می‌خوای یا معمولی؟ ⚡🌟</div>
+      <div class="subtitle" id="modeSubtitle">
+        نوع راند این دور رو انتخاب کن تا بازی شروع بشه!
+      </div>
+      <div class="mode-grid">
+        <button class="mode-card mode-speed" onclick="startRound('speed')">
+          <div class="mode-emoji">⚡⏱️</div>
+          <div class="mode-name">راند سرعتی</div>
+          <div class="mode-desc">برای هر سؤال فقط ۵ ثانیه فرصت داری! هیجانش بالاست!</div>
+        </button>
+        <button class="mode-card mode-normal" onclick="startRound('normal')">
+          <div class="mode-emoji">🎈🧠</div>
+          <div class="mode-name">راند معمولی</div>
+          <div class="mode-desc">بدون محدودیت زمانی و با آرامش کامل فکر کن و حل کن!</div>
+        </button>
+      </div>
+    </div>
+
+    <!-- بخش ۳: صفحه اصلی بازی (۱۰ مرحله) -->
+    <div id="gameScreen" class="game-screen">
+      <div class="top-bar">
+        <span class="badge player-badge" id="playerNameDisplay">بازیکن: قهرمان</span>
+        <span class="badge range-badge" id="rangeDisplay" onclick="openLevelScreen()" title="تغییر عدد سقف">
+          تا عدد ۴ 🔄
+        </span>
+        <span class="badge coin-badge" id="coinDisplay">سکه: ۵۰ 🪙</span>
+        <span class="badge score-badge" id="scoreDisplay">امتیاز: ۰ ⭐</span>
+      </div>
+
+      <!-- تایمر ۵ ثانیه‌ای مخصوص راند سرعتی -->
+      <div class="timer-box" id="timerBox">
+        <div class="timer-top">
+          <span>⚡ زمان باقیمانده این سؤال:</span>
+          <span id="timerText">۵.۰ ثانیه</span>
+        </div>
+        <div class="timer-bar-track">
+          <div class="timer-bar-fill" id="timerBarFill"></div>
+        </div>
+      </div>
+
+      <!-- نوار پیشرفت ۱۰ مرحله -->
+      <div class="progress-wrapper">
+        <div class="progress-info">
+          <span id="stageLabel">مرحله ۱ از ۱۰</span>
+          <span id="stagePercent">۱۰٪</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="question-box" id="questionText">۳ × ۴ = ؟</div>
+
+      <button class="hint-btn" id="hintBtn" onclick="useHint()">
+        راهنمایی می‌خوام 💡 (۵ سکه 🪙)
+      </button>
+
+      <div class="groups-container" id="groupsContainer"></div>
+      <div class="options-grid" id="optionsGrid"></div>
+      <div class="feedback" id="feedbackText"></div>
+      <button class="next-btn" id="nextBtn" onclick="nextStep()">مرحله بعدی ➡️</button>
+    </div>
+
+    <!-- بخش ۴: صفحه کارنامه پایان راند و مرور اشتباهات -->
+    <div id="summaryScreen" class="summary-screen">
+      <div class="title" id="summaryTitle">آفرین قهرمان! راند ۱۰ مرحله‌ای تموم شد 🎉</div>
+      <div class="subtitle" id="summarySubtitle">ببین توی این راند چه کردی:</div>
+
+      <div class="grade-circle">
+        <div class="grade-number" id="finalGradeText">۲۰</div>
+        <div class="grade-label">نمره از ۲۰</div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card stat-correct" id="statCorrectText">پاسخ درست: ۱۰ از ۱۰ ✅</div>
+        <div class="stat-card stat-wrong" id="statWrongText">پاسخ غلط: ۰ ❌</div>
+        <div class="stat-card stat-score" id="statScoreText">امتیاز کل: ۱۰۰ ⭐</div>
+        <div class="stat-card stat-coins" id="statCoinsText">سکه باقی‌مانده: ۵۰ 🪙</div>
+      </div>
+
+      <div class="summary-actions">
+        <button class="review-btn" id="reviewBtn" onclick="toggleMistakesReview()">
+          مرور اشتباهات با ستاره 🔍
+        </button>
+        <button class="primary-btn" onclick="startRound(gameMode)">دوباره بازی کن 🔁</button>
+        <button class="secondary-btn" onclick="openLevelScreen()">تغییر عدد و راند 🎯</button>
+      </div>
+
+      <!-- بخش مرور اشتباهات همراه با دسته‌های ستاره -->
+      <div class="mistakes-box" id="mistakesBox">
+        <div class="mistakes-title">🌟 مرور ضرب‌هایی که نیاز به تمرین بیشتر داشتند</div>
+        <div id="mistakesList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TOTAL_STAGES = 10;
+    const INITIAL_COINS = 50;
+    const HINT_COST = 5;
+    const POINTS_PER_ANSWER = 10;
+    const GRADE_PER_QUESTION = 2;
+    const SPEED_DURATION_MS = 5000; // ۵ ثانیه برای هر سؤال در راند سرعتی
+
+    let playerName = "قهرمان";
+    let maxNumber = 5;
+    let gameMode = "normal"; // 'normal' یا 'speed'
+    let audioCtx = null;
+
+    // وضعیت هر راند ۱۰ مرحله‌ای
+    let currentStage = 1;
+    let score = 0;
+    let coins = INITIAL_COINS;
+    let correctCount = 0;
+    let wrongCount = 0;
+    let mistakesLog = [];
+
+    // وضعیت تایمر راند سرعتی
+    let timerInterval = null;
+    let timeLeftMs = SPEED_DURATION_MS;
+
+    // وضعیت هر سؤال
+    let currentGroups = 2;
+    let currentPerGroup = 3;
+    let currentAnswer = 6;
+    let isQuestionSolved = false;
+    let hadWrongAttemptOnCurrent = false;
+    let lastQuestionKey = "";
+
+    /* ============================================================
+       افکت‌های صوتی جذاب و چندلایه با Web Audio API
+       ============================================================ */
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playNote(freq, duration, type = "sine", volume = 0.16, delay = 0, slideToFreq = null) {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+
+      const t0 = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t0);
+      if (slideToFreq) {
+        osc.frequency.exponentialRampToValueAtTime(slideToFreq, t0 + duration);
+      }
+
+      gain.gain.setValueAtTime(0.001, t0);
+      gain.gain.exponentialRampToValueAtTime(volume, t0 + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(t0);
+      osc.stop(t0 + duration + 0.025);
+    }
+
+    // صدای براق و شاد سکه (جرقه‌زن)
+    function playCoinSound() {
+      playNote(1046.5, 0.08, "triangle", 0.16, 0);
+      playNote(1567.98, 0.22, "sine", 0.18, 0.07);
+      playNote(2093.0, 0.16, "sine", 0.09, 0.12);
+    }
+
+    // صدای تشویق پرانرژی برای پاسخ درست
+    function playCheerSound() {
+      playNote(523.25, 0.10, "triangle", 0.17, 0);
+      playNote(659.25, 0.10, "triangle", 0.17, 0.08);
+      playNote(783.99, 0.10, "triangle", 0.17, 0.16);
+      playNote(1046.5, 0.28, "triangle", 0.20, 0.24);
+    }
+
+    // صدای ملایم و بازی‌گوشانه برای تلاش مجدد
+    function playGentleRetrySound() {
+      playNote(392.0, 0.11, "sine", 0.13, 0, 330.0);
+      playNote(311.13, 0.16, "sine", 0.12, 0.11, 261.63);
+    }
+
+    // صدای تیک‌تاک ملایم برای ثانیه‌های پایانی راند سرعتی
+    function playTickSound(urgent = false) {
+      playNote(urgent ? 880 : 620, 0.055, "sine", urgent ? 0.14 : 0.08, 0);
+    }
+
+    // صدای اتمام ۵ ثانیه در راند سرعتی
+    function playTimeUpSound() {
+      playNote(440, 0.14, "sawtooth", 0.09, 0, 330);
+      playNote(293.66, 0.24, "sawtooth", 0.09, 0.13, 220);
+    }
+
+    // ملودی جشن و پیروزی پایان راند
+    function playWinFanfare() {
+      playNote(523.25, 0.11, "triangle", 0.18, 0);
+      playNote(659.25, 0.11, "triangle", 0.18, 0.10);
+      playNote(783.99, 0.11, "triangle", 0.18, 0.20);
+      playNote(1046.5, 0.16, "triangle", 0.20, 0.30);
+      playNote(783.99, 0.10, "sine", 0.15, 0.46);
+      playNote(1046.5, 0.38, "triangle", 0.23, 0.56);
+    }
+
+    /* ============================================================
+       توابع کمکی و مدیریت مراحل بازی
+       ============================================================ */
+    function toPersianNumber(num) {
+      const persianDigits = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
+      return String(num).replace(/\d/g, (d) => persianDigits[Number(d)]);
+    }
+
+    function normalizePersianText(text) {
+      return text
+        .trim()
+        .replace(/\u200c/g, "")
+        .replace(/\s+/g, "");
+    }
+
+    function clearQuestionTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function renderLevelButtons() {
+      const grid = document.getElementById("levelGrid");
+      grid.innerHTML = "";
+
+      for (let num = 1; num <= 10; num++) {
+        const btn = document.createElement("button");
+        btn.className = "level-btn";
+        btn.textContent = toPersianNumber(num);
+        btn.onclick = () => {
+          playCoinSound();
+          selectMaxNumber(num);
+        };
+        grid.appendChild(btn);
+      }
+    }
+
+    function submitName() {
+      getAudioContext();
+      const rawName = document.getElementById("userNameInput").value.trim();
+      playerName = rawName !== "" ? rawName : "قهرمان";
+
+      const normalized = normalizePersianText(playerName);
+      const specialNames = ["محمدامین", "محمدامینمروجی"];
+
+      document.getElementById("playerNameDisplay").textContent = `بازیکن: ${playerName} 🌟`;
+      document.getElementById("levelTitle").textContent =
+        `${playerName} جان، ضرب اعداد رو تا چه عددی یاد گرفتی؟ 🎯`;
+
+      renderLevelButtons();
+
+      if (specialNames.includes(normalized)) {
+        playWinFanfare();
+        const vipBox = document.getElementById("vipMessageBox");
+        vipBox.style.display = "block";
+        vipBox.textContent = "به به! پس شما که داداش آقا احسانی، من نوکر شمام!! 😍👑";
+
+        setTimeout(() => {
+          document.getElementById("welcomeScreen").style.display = "none";
+          document.getElementById("levelScreen").style.display = "block";
+        }, 2600);
+      } else {
+        playCheerSound();
+        document.getElementById("welcomeScreen").style.display = "none";
+        document.getElementById("levelScreen").style.display = "block";
+      }
+    }
+
+    // بعد از انتخاب عدد (۱ تا ۱۰)، وارد صفحه انتخاب «راند سرعتی یا معمولی» می‌شود
+    function selectMaxNumber(chosenMax) {
+      maxNumber = chosenMax;
+      document.getElementById("modeTitle").textContent =
+        `${playerName} جان، راند سرعتی می‌خوای یا معمولی؟ ⚡🌟`;
+      document.getElementById("modeSubtitle").textContent =
+        `ضرب‌های ۱ تا ${toPersianNumber(maxNumber)} رو انتخاب کردی؛ حالا مدل راندت رو مشخص کن!`;
+
+      document.getElementById("levelScreen").style.display = "none";
+      document.getElementById("modeScreen").style.display = "block";
+    }
+
+    function openLevelScreen() {
+      clearQuestionTimer();
+      document.getElementById("gameScreen").style.display = "none";
+      document.getElementById("modeScreen").style.display = "none";
+      document.getElementById("summaryScreen").style.display = "none";
+      document.getElementById("levelScreen").style.display = "block";
+    }
+
+    function startRound(selectedMode) {
+      clearQuestionTimer();
+      gameMode = selectedMode;
+      currentStage = 1;
+      score = 0;
+      coins = INITIAL_COINS;
+      correctCount = 0;
+      wrongCount = 0;
+      mistakesLog = [];
+      lastQuestionKey = "";
+
+      const modeTag = gameMode === "speed" ? " ⚡۵ث" : "";
+      document.getElementById("rangeDisplay").textContent =
+        `تا ${toPersianNumber(maxNumber)}${modeTag} 🔄`;
+      document.getElementById("timerBox").style.display =
+        gameMode === "speed" ? "block" : "none";
+
+      document.getElementById("mistakesBox").style.display = "none";
+      document.getElementById("reviewBtn").textContent = "مرور اشتباهات با ستاره 🔍";
+      updateTopCounters();
+      playCheerSound();
+
+      document.getElementById("modeScreen").style.display = "none";
+      document.getElementById("summaryScreen").style.display = "none";
+      document.getElementById("gameScreen").style.display = "block";
+
+      loadStageQuestion();
+    }
+
+    function updateTopCounters() {
+      document.getElementById("coinDisplay").textContent = `سکه: ${toPersianNumber(coins)} 🪙`;
+      document.getElementById("scoreDisplay").textContent = `امتیاز: ${toPersianNumber(score)} ⭐`;
+    }
+
+    function randomInRange(max) {
+      return Math.floor(Math.random() * max) + 1;
+    }
+
+    function generateOptions(correctAnswer) {
+      const optionsSet = new Set([correctAnswer]);
+      const offsets = [-2, +2, -1, +1, +3, -3, +4, +5, +6];
+
+      for (const offset of offsets) {
+        const candidate = correctAnswer + offset;
+        if (candidate > 0 && candidate !== correctAnswer) {
+          optionsSet.add(candidate);
+        }
+        if (optionsSet.size === 4) break;
+      }
+
+      let fallback = 1;
+      while (optionsSet.size < 4) {
+        optionsSet.add(fallback);
+        fallback++;
+      }
+
+      return Array.from(optionsSet).sort(() => Math.random() - 0.5);
+    }
+
+    function prepareGroups(groupsCount, perGroupCount) {
+      const container = document.getElementById("groupsContainer");
+      container.innerHTML = "";
+      container.style.display = "none";
+
+      for (let g = 1; g <= groupsCount; g++) {
+        const box = document.createElement("div");
+        box.className = "group-box";
+
+        const label = document.createElement("div");
+        label.className = "group-label";
+        label.textContent = `دسته ${toPersianNumber(g)}`;
+
+        const stars = document.createElement("div");
+        stars.className = "stars";
+        stars.textContent = "⭐".repeat(perGroupCount);
+
+        box.appendChild(label);
+        box.appendChild(stars);
+        container.appendChild(box);
+      }
+    }
+
+    function useHint() {
+      if (coins < HINT_COST || isQuestionSolved) return;
+
+      coins -= HINT_COST;
+      updateTopCounters();
+      playCoinSound();
+
+      const container = document.getElementById("groupsContainer");
+      const hintBtn = document.getElementById("hintBtn");
+      container.style.display = "flex";
+      hintBtn.disabled = true;
+      hintBtn.textContent = "دسته‌ها نمایش داده شدند 👇";
+    }
+
+    // شروع تایمر ۵ ثانیه‌ای برای هر سؤال در حالت سرعتی
+    function startSpeedTimer() {
+      clearQuestionTimer();
+      timeLeftMs = SPEED_DURATION_MS;
+      let lastWholeSecond = 5;
+
+      const timerText = document.getElementById("timerText");
+      const timerBarFill = document.getElementById("timerBarFill");
+
+      timerText.textContent = `${toPersianNumber(5)} ثانیه`;
+      timerBarFill.style.width = "100%";
+
+      const stepMs = 100;
+      timerInterval = setInterval(() => {
+        if (isQuestionSolved) {
+          clearQuestionTimer();
+          return;
+        }
+
+        timeLeftMs = Math.max(0, timeLeftMs - stepMs);
+        const secondsRemaining = Math.ceil(timeLeftMs / 1000);
+        const percentLeft = (timeLeftMs / SPEED_DURATION_MS) * 100;
+
+        timerBarFill.style.width = `${percentLeft}%`;
+        timerText.textContent = `${toPersianNumber(secondsRemaining)} ثانیه`;
+
+        if (secondsRemaining < lastWholeSecond && secondsRemaining > 0) {
+          lastWholeSecond = secondsRemaining;
+          playTickSound(secondsRemaining <= 2);
+        }
+
+        if (timeLeftMs <= 0) {
+          clearQuestionTimer();
+          handleTimeExpired();
+        }
+      }, stepMs);
+    }
+
+    // وقتی زمان ۵ ثانیه برای سؤال تمام شود
+    function handleTimeExpired() {
+      if (isQuestionSolved) return;
+      isQuestionSolved = true;
+      playTimeUpSound();
+
+      score = Math.max(0, score - POINTS_PER_ANSWER);
+      updateTopCounters();
+
+      if (!hadWrongAttemptOnCurrent) {
+        hadWrongAttemptOnCurrent = true;
+        wrongCount++;
+        mistakesLog.push({
+          stage: currentStage,
+          groups: currentGroups,
+          perGroup: currentPerGroup,
+          answer: currentAnswer,
+          wrongPick: "تمام شدن وقت"
+        });
+      }
+
+      document.querySelectorAll(".option-btn").forEach((b) => (b.disabled = true));
+      document.getElementById("hintBtn").disabled = true;
+
+      // نمایش دسته‌های ستاره تا کودک پاسخ درست را ببیند و یاد بگیرد
+      document.getElementById("groupsContainer").style.display = "flex";
+
+      const feedback = document.getElementById("feedbackText");
+      feedback.style.color = "#b45309";
+      feedback.textContent =
+        `وقت ۵ ثانیه‌ای تموم شد ${playerName}! (-${toPersianNumber(POINTS_PER_ANSWER)} امتیاز) جواب درست ${toPersianNumber(currentAnswer)} بود ⏱️`;
+      document.getElementById("nextBtn").style.display = "inline-block";
+    }
+
+    function loadStageQuestion() {
+      clearQuestionTimer();
+      isQuestionSolved = false;
+      hadWrongAttemptOnCurrent = false;
+
+      const percent = currentStage * 10;
+      document.getElementById("stageLabel").textContent =
+        `مرحله ${toPersianNumber(currentStage)} از ${toPersianNumber(TOTAL_STAGES)}`;
+      document.getElementById("stagePercent").textContent = `${toPersianNumber(percent)}٪`;
+      document.getElementById("progressFill").style.width = `${percent}%`;
+
+      document.getElementById("feedbackText").textContent = "";
+      const nextBtn = document.getElementById("nextBtn");
+      nextBtn.style.display = "none";
+      nextBtn.textContent =
+        currentStage === TOTAL_STAGES ? "مشاهده کارنامه نهایی 🏆" : "مرحله بعدی ➡️";
+
+      const hintBtn = document.getElementById("hintBtn");
+      if (coins >= HINT_COST) {
+        hintBtn.disabled = false;
+        hintBtn.textContent = `راهنمایی می‌خوام 💡 (${toPersianNumber(HINT_COST)} سکه 🪙)`;
+      } else {
+        hintBtn.disabled = true;
+        hintBtn.textContent = "سکه‌هات برای راهنمایی تموم شد 🪙";
+      }
+
+      let g = randomInRange(maxNumber);
+      let p = randomInRange(maxNumber);
+      let key = `${g}x${p}`;
+
+      let attempts = 0;
+      while (key === lastQuestionKey && maxNumber > 1 && attempts < 12) {
+        g = randomInRange(maxNumber);
+        p = randomInRange(maxNumber);
+        key = `${g}x${p}`;
+        attempts++;
+      }
+
+      lastQuestionKey = key;
+      currentGroups = g;
+      currentPerGroup = p;
+      currentAnswer = currentGroups * currentPerGroup;
+
+      document.getElementById("questionText").textContent =
+        `${toPersianNumber(currentGroups)} × ${toPersianNumber(currentPerGroup)} = ؟`;
+
+      prepareGroups(currentGroups, currentPerGroup);
+
+      const options = generateOptions(currentAnswer);
+      const grid = document.getElementById("optionsGrid");
+      grid.innerHTML = "";
+
+      options.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = toPersianNumber(opt);
+        btn.onclick = () => checkAnswer(opt, btn);
+        grid.appendChild(btn);
+      });
+
+      if (gameMode === "speed") {
+        startSpeedTimer();
+      }
+    }
+
+    function checkAnswer(selectedValue, buttonElement) {
+      if (isQuestionSolved) return;
+
+      const feedback = document.getElementById("feedbackText");
+
+      if (selectedValue === currentAnswer) {
+        clearQuestionTimer();
+        isQuestionSolved = true;
+        score += POINTS_PER_ANSWER;
+        updateTopCounters();
+        playCheerSound();
+
+        if (!hadWrongAttemptOnCurrent) {
+          correctCount++;
+        }
+
+        buttonElement.style.background = "#22c55e";
+        buttonElement.style.boxShadow = "0 5px 0 #15803d";
+
+        document.querySelectorAll(".option-btn").forEach((b) => (b.disabled = true));
+        document.getElementById("hintBtn").disabled = true;
+
+        feedback.style.color = "#15803d";
+        feedback.textContent =
+          `آفرین ${playerName} جان! +${toPersianNumber(POINTS_PER_ANSWER)} امتیاز گرفتی! ${toPersianNumber(currentGroups)} دسته ${toPersianNumber(currentPerGroup)}تایی می‌شود ${toPersianNumber(currentAnswer)} 🎉`;
+        document.getElementById("nextBtn").style.display = "inline-block";
+      } else {
+        score = Math.max(0, score - POINTS_PER_ANSWER);
+        updateTopCounters();
+        playGentleRetrySound();
+
+        if (!hadWrongAttemptOnCurrent) {
+          hadWrongAttemptOnCurrent = true;
+          wrongCount++;
+          mistakesLog.push({
+            stage: currentStage,
+            groups: currentGroups,
+            perGroup: currentPerGroup,
+            answer: currentAnswer,
+            wrongPick: toPersianNumber(selectedValue)
+          });
+        }
+
+        buttonElement.disabled = true;
+        buttonElement.style.background = "#fbbf24";
+        buttonElement.style.boxShadow = "0 5px 0 #d97706";
+
+        feedback.style.color = "#b45309";
+        feedback.textContent =
+          `نزدیک بود ${playerName}! (-${toPersianNumber(POINTS_PER_ANSWER)} امتیاز) دوباره تلاش کن یا از راهنمایی کمک بگیر 👀`;
+      }
+    }
+
+    function nextStep() {
+      if (currentStage < TOTAL_STAGES) {
+        currentStage++;
+        loadStageQuestion();
+      } else {
+        showRoundSummary();
+      }
+    }
+
+    function showRoundSummary() {
+      clearQuestionTimer();
+      document.getElementById("gameScreen").style.display = "none";
+      document.getElementById("summaryScreen").style.display = "block";
+      playWinFanfare();
+
+      const finalGrade = correctCount * GRADE_PER_QUESTION;
+      const modeLabel = gameMode === "speed" ? " (راند سرعتی ⚡)" : " (راند معمولی 🎈)";
+
+      document.getElementById("summaryTitle").textContent =
+        finalGrade === 20
+          ? `فوق‌العاده بود ${playerName} جان! نمره کامل گرفتی! 🏆👑`
+          : `خسته نباشی ${playerName} قهرمان! راند ۱۰ مرحله‌ای تموم شد 🎉`;
+
+      document.getElementById("summarySubtitle").textContent =
+        `کارنامه این دور از بازی${modeLabel}:`;
+
+      document.getElementById("finalGradeText").textContent = toPersianNumber(finalGrade);
+      document.getElementById("statCorrectText").textContent =
+        `پاسخ درست: ${toPersianNumber(correctCount)} از ${toPersianNumber(TOTAL_STAGES)} ✅`;
+      document.getElementById("statWrongText").textContent =
+        `پاسخ غلط: ${toPersianNumber(wrongCount)} ❌`;
+      document.getElementById("statScoreText").textContent =
+        `امتیاز نهایی: ${toPersianNumber(score)} ⭐`;
+      document.getElementById("statCoinsText").textContent =
+        `سکه باقی‌مانده: ${toPersianNumber(coins)} 🪙`;
+
+      renderMistakesList();
+    }
+
+    function renderMistakesList() {
+      const listContainer = document.getElementById("mistakesList");
+      listContainer.innerHTML = "";
+
+      if (mistakesLog.length === 0) {
+        listContainer.innerHTML = `
+          <div class="no-mistakes-msg">
+            عالی بود ${playerName}! توی این راند هیچ اشتباهی نداشتی! 🌟👏
+          </div>
+        `;
+        return;
+      }
+
+      mistakesLog.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "mistake-card";
+
+        let groupBoxesHtml = "";
+        for (let g = 1; g <= item.groups; g++) {
+          groupBoxesHtml += `
+            <div class="mistake-group-item">
+              <div class="g-title">دسته ${toPersianNumber(g)}</div>
+              <div class="g-stars">${"⭐".repeat(item.perGroup)}</div>
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="mistake-header">
+            <span>
+              مرحله ${toPersianNumber(item.stage)}:
+              ${toPersianNumber(item.groups)} × ${toPersianNumber(item.perGroup)}
+            </span>
+            <span class="mistake-answer-pill">
+              پاسخ درست: ${toPersianNumber(item.answer)} (وضعیت شما: ${item.wrongPick})
+            </span>
+          </div>
+          <div class="mistake-groups">${groupBoxesHtml}</div>
+        `;
+
+        listContainer.appendChild(card);
+      });
+    }
+
+    function toggleMistakesReview() {
+      const box = document.getElementById("mistakesBox");
+      const btn = document.getElementById("reviewBtn");
+      const isVisible = box.style.display === "block";
+
+      if (isVisible) {
+        box.style.display = "none";
+        btn.textContent = "مرور اشتباهات با ستاره 🔍";
+      } else {
+        box.style.display = "block";
+        btn.textContent = "بستن مرور اشتباهات 🔼";
+        playCoinSound();
+      }
+    }
+  </script>
+</body>
+</html>

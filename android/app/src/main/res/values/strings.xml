@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">ستاره‌های ضرب</string>
+    <string name="title_activity_main">ستاره‌های ضرب</string>
+    <string name="package_name">com.mathgame.starmultiply</string>
+    <string name="custom_url_scheme">com.mathgame.starmultiply</string>
+</resources>
